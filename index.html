@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hridayu: cardiac screening for every district</title>
+<meta name="description" content="Hridayu is an AI-assisted cardiac screening and specialist referral prototype for Bangladesh. Aethermind 2026, SDG 3.4.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9829;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff7f7;--g1:#fbe4e6;--g2:#f4c6cc;--ink:#1a2340;--mut:#566080;--red:#c8102e;--teal:#0e7c86;--amb:#b86a00;--grn:#1b7f47;--serif:"Fraunces",Georgia,serif;--sans:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--sans);color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px),linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px;min-height:100vh}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.proto{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,247,247,.94);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font:700 26px var(--serif);color:var(--ink);text-decoration:none;margin-right:auto}
+.logo b{color:var(--red)}
+nav button{background:none;border:0;font:500 16px var(--sans);color:var(--mut);padding:6px 2px;cursor:pointer;border-bottom:2px solid transparent}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--red)}
+.view{display:none;padding:44px 0 70px}.view.on{display:block}
+.btn{font:600 16px var(--sans);background:var(--red);color:#fff;border:1.5px solid var(--red);padding:11px 22px;border-radius:6px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut)}
+.panel{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:24px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);margin-bottom:18px}
+.hero p{font-size:19px;max-width:30em;margin-bottom:26px}
+.mon{background:#0d1530;border:1.5px solid var(--ink);border-radius:6px;padding:16px 0 12px;overflow:hidden;color:#9fe8b4}
+.mon header{display:flex;justify-content:space-between;padding:0 18px 6px;font-size:14px;color:#8fa0c8}
+.mon .bpm{font:700 40px var(--serif);color:#9fe8b4;padding:0 18px}
+.mon svg{display:block;width:100%;height:130px}
+.mon .trace{animation:run 2.6s linear infinite}
+@keyframes run{to{transform:translateX(-320px)}}
+@media(prefers-reduced-motion:reduce){.mon .trace{animation:none}}
+/* gap rows */
+.gap{margin-top:70px}
+.gap h2,.how h2,.sdg h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.fact{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;border-top:1.5px solid var(--ink);padding:16px 0}
+.fact b{font:700 44px var(--serif);color:var(--red)}
+.how{margin-top:70px}
+.how ol{list-style:none;padding:0;counter-reset:s;display:grid;gap:0}
+.how li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:12px;border-top:1.5px solid var(--ink);padding:16px 0}
+.how li::before{content:counter(s);font:700 30px var(--serif);color:var(--red)}
+.how li strong{display:block;font-size:19px}
+.sdg{margin-top:70px}
+.sdg .panel{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+footer{border-top:1.5px solid var(--ink);padding:22px 0 40px;font-size:15px;color:var(--mut)}
+/* app */
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start;margin-top:22px}
+.view h2.t{font-size:clamp(30px,4vw,44px)}
+.samples{display:grid;gap:10px;margin:16px 0}
+.samples button{text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;font:500 16px var(--sans);cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.samples button[aria-pressed=true]{background:var(--ink);color:#fff}
+.drop{border:2px dashed var(--mut);border-radius:6px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;background:#fffdfd}
+.steps{list-style:none;padding:0;margin-top:16px;display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.steps li::before{content:"\25CB  "}
+.steps li.done{color:var(--ink)}.steps li.done::before{content:"\25CF  ";color:var(--teal)}
+.badge{display:inline-block;font-weight:600;font-size:15px;padding:3px 12px;border-radius:99px;border:1.5px solid currentColor}
+.t-green{color:var(--grn);background:#e3f5ea}.t-amber{color:var(--amb);background:#fff0d9}.t-red{color:var(--red);background:#fde3e6}
+.bar{height:10px;background:#e8ebf3;border-radius:9px;margin:8px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.heat{width:210px;max-width:100%;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;float:right;margin:0 0 12px 16px}
+.heat svg{display:block;width:100%}
+.res h3{font-size:30px;margin:10px 0 0}.res small{font:500 16px var(--sans);color:var(--mut)}
+.res .row{clear:both;padding-top:6px}
+.empty{color:var(--mut);padding:36px 6px;text-align:center}
+.tw{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #d9deea;font-size:16px;vertical-align:middle}
+th{background:var(--ink);color:#fff;font-weight:500}
+td .btn{padding:6px 12px;font-size:14px}
+.rep h3{font-size:26px}
+.rep dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:16px 0}
+.rep dt{color:var(--mut)}
+.rep ul{padding-left:20px;margin:6px 0 14px}
+.bn{border-left:4px solid var(--teal);padding:8px 14px;background:#eef8f9;margin:14px 0;font-size:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+@media(max-width:820px){.hero,.two,.sdg .panel{grid-template-columns:1fr}.fact{grid-template-columns:1fr;gap:2px}.heat{float:none;margin:0 0 14px}}
+@media print{body{background:#fff}nav,.proto,footer,.noprint{display:none!important}.view{display:none}#report{display:block;padding:0}}
+</style>
+</head>
+<body>
+<div class="proto">Prototype with synthetic data. No AI model is running yet; the real model is built Dec 11 to 20.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#home">Hrid<b>ayu</b></a>
+  <button data-go="home">Home</button><button data-go="clinic">Clinic</button><button data-go="cardio">Cardiologist</button><button data-go="report">Patient report</button>
+</div></nav>
+
+<main class="wrap">
+<section id="home" class="view">
+  <div class="hero">
+    <div>
+      <h1>A heartbeat should not need a trip to Dhaka.</h1>
+      <p>Hridayu helps clinics screen cardiac scans with AI, flag who needs urgent care, and connect them to a cardiologist the same day.</p>
+      <div class="row"><button class="btn" data-go="clinic">Try the clinic demo</button><a class="btn ghost" style="text-decoration:none" href="#how">How it works</a></div>
+    </div>
+    <div class="mon" aria-label="Simulated ECG signal">
+      <header><span>Lead II, simulated signal</span><span>Hridayu monitor</span></header>
+      <div class="bpm">72 <small style="font:500 15px var(--sans);color:#8fa0c8">beats per minute</small></div>
+      <svg viewBox="0 0 640 130" preserveAspectRatio="none"><path class="trace" id="ecg" fill="none" stroke="#9fe8b4" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="gap">
+    <h2>Heart disease is common. Cardiologists are not.</h2>
+    <div class="fact"><b>21.12%</b><span>of all deaths in Bangladesh in 2022 were heart attack or heart disease (BBS).</span></div>
+    <div class="fact"><b>283,800</b><span>estimated cardiovascular deaths in 2024. Hypertension contributed to 52% of them.</span></div>
+    <div class="fact" style="border-bottom:1.5px solid var(--ink)"><b>5.7</b><span>cardiologists per million people, mostly in Dhaka. A district clinic can scan a patient but cannot read the result in time.</span></div>
+  </div>
+
+  <div class="how" id="how">
+    <h2>From scan to specialist in five steps</h2>
+    <ol>
+      <li><div><strong>Upload the cardiac MRI</strong>A technician uploads the scan series from any browser.</div></li>
+      <li><div><strong>AI screens the full series</strong>EfficientNetB0 reads each frame and a temporal model follows the heart’s movement.</div></li>
+      <li><div><strong>See why, then triage</strong>A heatmap shows what the model focused on. The case is flagged Green, Amber or Red.</div></li>
+      <li><div><strong>A cardiologist confirms</strong>Amber and Red cases go to a partner cardiologist. The AI assists and the doctor decides.</div></li>
+      <li><div><strong>The patient gets a clear report</strong>In English and Bangla, with next steps and reminders.</div></li>
+    </ol>
+  </div>
+
+  <div class="sdg"><div class="panel">
+    <div><h2>Built for SDG Target 3.4</h2><p>Cut premature deaths from non-communicable diseases by one third by 2030. We aim to get Red cases in front of a cardiologist within 24 hours.</p></div>
+    <div><h3 style="font-size:22px;margin-bottom:8px">Research behind it</h3><p class="mut">Our 2026 B.Sc. thesis at the Department of CSE, BRAC University, tested hybrid deep-learning models on 2,879 cardiac MRI series (best ROC-AUC 0.933). Hridayu is a screening aid, not a diagnosis.</p></div>
+  </div></div>
+</section>
+
+<section id="clinic" class="view">
+  <h2 class="t">Clinic workspace</h2>
+  <p class="mut">Choose a synthetic sample case to see the screening flow.</p>
+  <div class="two">
+    <div class="panel">
+      <h3 style="font-size:24px">Upload cardiac MRI series</h3>
+      <div class="drop" id="drop" tabindex="0" role="button">Drop a 20-frame MRI series here, or click to browse</div>
+      <input type="file" id="file" hidden>
+      <p class="mut" style="margin-top:14px">Or use a sample case</p>
+      <div class="samples" id="samples"></div>
+      <button class="btn" id="run" disabled>Analyse scan</button>
+      <ul class="steps" id="steps"><li>Prepare and check image quality</li><li>Extract features from each frame</li><li>Follow the heart’s movement over time</li><li>Build the Grad-CAM heatmap</li></ul>
+    </div>
+    <div class="panel res" id="result"><p class="empty">Results appear here after you analyse a scan.</p></div>
+  </div>
+</section>
+
+<section id="cardio" class="view">
+  <h2 class="t">Cardiologist queue</h2>
+  <p class="mut">Urgent cases come first. Cases referred from the clinic appear here.</p>
+  <div class="tw"><table><thead><tr><th>Patient</th><th>Triage</th><th>AI result</th><th>Status</th><th>Action</th></tr></thead><tbody id="queue"></tbody></table></div>
+</section>
+
+<section id="report" class="view">
+  <div class="row noprint" style="justify-content:space-between"><h2 class="t">Patient report</h2><div class="row"><button class="btn ghost" id="lang">Show Bangla</button><button class="btn" onclick="print()">Print or save as PDF</button></div></div>
+  <div class="panel rep" id="rep" style="margin-top:22px"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Team leader Samiya Islam Oishee with Ramisha Hossain, Hrithik Dev Burman and Fahim Islam Farhan. Aethermind 2026, hosted by BUCC. All patients and results shown are synthetic. Not a medical device.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TRI={green:'Green: routine',amber:'Amber: review soon',red:'Red: urgent'},ORD={red:0,amber:1,green:2};
+const C={
+A:{name:'Rahima Khatun',age:54,loc:'Kurigram',res:'Normal',conf:91,tri:'green',h:.1,note:'No high-risk pattern found. Routine follow-up is advised.',bn:'আপনার হার্টের স্ক্যানে বড় কোনো সমস্যা ধরা পড়েনি। নিয়মিত চেকআপ চালিয়ে যান।',next:['Routine check-up in 12 months','Keep blood pressure and blood sugar under control','Stay active and avoid tobacco']},
+B:{name:'Abdul Karim',age:61,loc:'Bogura',res:'Sick',conf:68,tri:'amber',h:.5,note:'Confidence is below 75%, so a cardiologist must review this case before any decision.',bn:'স্ক্যানে কিছু অস্বাভাবিকতার সম্ভাবনা আছে। একজন হৃদরোগ বিশেষজ্ঞ বিষয়টি নিশ্চিত করবেন।',next:['See a cardiologist within 1 to 2 weeks','Bring this report and any earlier reports','Check blood pressure daily']},
+C:{name:'Nasima Begum',age:47,loc:'Barishal',res:'Sick',conf:94,tri:'red',h:.95,note:'High-risk pattern detected. The heatmap shows the regions that drove the prediction. Urgent specialist review is recommended.',bn:'স্ক্যানে হৃদরোগের উচ্চ ঝুঁকি দেখা যাচ্ছে। দ্রুত হৃদরোগ বিশেষজ্ঞের সাথে যোগাযোগ করুন।',next:['Contact a cardiologist within 24 to 48 hours','Avoid heavy exertion until reviewed','Go to the nearest emergency unit if you have chest pain, breathlessness or fainting']}};
+let cur='C',sel=null,bn=false,Q=[
+{id:'q1',name:'Md. Jalal Uddin',tri:'red',res:'Sick',conf:89,st:'Waiting for review'},
+{id:'q2',name:'Sufia Akter',tri:'amber',res:'Sick',conf:71,st:'Waiting for review'}];
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)}
+function show(v){if(!$('#'+v)||!$('#'+v).classList.contains('view'))return;$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));scrollTo(0,0);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v==='cardio')drawQ();if(v==='report')drawRep()}
+$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));
+
+// ECG
+(function(){let d='M0 70';for(let i=0;i<4;i++){const x=i*320;d+=` H${x+40} q12 -16 24 0 H${x+100} l8 10 l10 -64 l10 82 l8 -28 H${x+170} q18 -26 36 0 H${x+320}`}$('#ecg').setAttribute('d',d)})();
+
+// clinic
+$('#samples').innerHTML=Object.entries(C).map(([k,c])=>`<button data-k="${k}" aria-pressed="false"><span>${c.name}, ${c.age}, ${c.loc}</span><span class="mut" style="color:inherit;opacity:.7">Sample ${k}</span></button>`).join('');
+function pick(k){sel=k;$$('#samples button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#run').disabled=false}
+$$('#samples button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+$('#drop').onclick=()=>$('#file').click();$('#drop').onkeydown=e=>{if(e.key==='Enter')$('#file').click()};
+$('#file').onchange=e=>{if(e.target.files[0]){const k='ABC'[Math.floor(Math.random()*3)];pick(k);toast('File received. This demo uses synthetic sample '+k+'.')}};
+$('#run').onclick=()=>{const li=$$('#steps li');li.forEach(x=>x.classList.remove('done'));$('#run').disabled=true;$('#result').innerHTML='<p class="empty">Analysing…</p>';
+ li.forEach((x,i)=>setTimeout(()=>x.classList.add('done'),500*(i+1)));setTimeout(()=>{cur=sel;draw();$('#run').disabled=false},2400)};
+function heat(a){const b=[[100,78,40,a],[82,112,30,a*.8],[120,106,24,a*.6]];return `<svg viewBox="0 0 200 200" role="img" aria-label="Simulated Grad-CAM heatmap"><defs><radialGradient id="g"><stop offset="0" stop-color="#ff3b30"/><stop offset=".55" stop-color="#ffb020" stop-opacity=".6"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient><radialGradient id="m"><stop offset="0" stop-color="#303c5c"/><stop offset="1" stop-color="#05080f"/></radialGradient></defs><rect width="200" height="200" fill="url(#m)"/><circle cx="100" cy="100" r="86" fill="none" stroke="#46557a" stroke-dasharray="3 5"/><circle cx="100" cy="100" r="60" fill="none" stroke="#98a4be" stroke-width="16" opacity=".55"/><circle cx="100" cy="100" r="38" fill="#0b1020"/>${b.map(([x,y,r,o])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g)" opacity="${o}"/>`).join('')}</svg>`}
+function draw(){const c=C[cur];$('#result').innerHTML=`<div class="heat">${heat(c.h)}</div><span class="badge t-${c.tri}">${TRI[c.tri]}</span><h3>${c.res} <small>${c.conf}% confidence</small></h3><div class="bar"><i style="width:${c.conf}%"></i></div><p><strong>${c.name}</strong>, ${c.age}, ${c.loc}</p><p style="margin:8px 0 14px">${c.note}</p><p class="mut" style="font-size:14px;margin-bottom:12px">AI assists. The cardiologist decides. Simulated heatmap.</p><div class="row"><button class="btn" id="ref">${Q.some(q=>q.id===cur)?'Referred':'Refer to cardiologist'}</button><button class="btn ghost" id="rp">View patient report</button></div>`;
+ $('#ref').onclick=()=>{if(Q.some(q=>q.id===cur))return toast('Already referred');Q.push({id:cur,name:c.name,tri:c.tri,res:c.res,conf:c.conf,st:'Waiting for review'});$('#ref').textContent='Referred';toast('Referred to the cardiologist queue')};
+ $('#rp').onclick=()=>show('report')}
+
+// cardiologist
+function drawQ(){Q.sort((a,b)=>ORD[a.tri]-ORD[b.tri]);$('#queue').innerHTML=Q.map(q=>`<tr><td><strong>${q.name}</strong></td><td><span class="badge t-${q.tri}">${TRI[q.tri]}</span></td><td>${q.res}, ${q.conf}%</td><td>${q.st}</td><td><div class="row" style="gap:6px"><button class="btn" data-a="c" data-i="${q.id}">Confirm</button><button class="btn ghost" data-a="t" data-i="${q.id}">More tests</button></div></td></tr>`).join('');
+ $$('#queue button').forEach(b=>b.onclick=()=>{const q=Q.find(x=>x.id===b.dataset.i);q.st=b.dataset.a==='c'?'Confirmed by Dr. Rahman (demo)':'More tests requested';drawQ();toast(q.st)})}
+
+// report
+function drawRep(){const c=C[cur],q=Q.find(x=>x.id===cur);$('#rep').innerHTML=`<h3>Hridayu cardiac screening report</h3><p class="mut">Synthetic demo report. Not for clinical use.</p><dl><dt>Patient</dt><dd>${c.name}, ${c.age}, ${c.loc}</dd><dt>AI screening</dt><dd>${c.res} with ${c.conf}% confidence</dd><dt>Triage</dt><dd><span class="badge t-${c.tri}">${TRI[c.tri]}</span></dd><dt>Cardiologist</dt><dd>${q?q.st:'Not yet referred'}</dd></dl>
+ <div class="bn" lang="bn">${bn?c.bn:c.note}</div><h3 style="font-size:20px">Next steps</h3><ul>${c.next.map(x=>`<li>${x}</li>`).join('')}</ul><h3 style="font-size:20px">Follow-up reminders</h3><ul><li>Follow-up message in 7 days</li><li>Reminder to bring this report to your appointment</li></ul><p class="mut" style="font-size:14px">Hridayu supports screening and triage. It does not replace a doctor’s diagnosis.</p>`}
+$('#lang').onclick=()=>{bn=!bn;$('#lang').textContent=bn?'Show English':'Show Bangla';drawRep()};
+
+show(location.hash.slice(1)||'home');draw();$('#result').innerHTML='<p class="empty">Results appear here after you analyse a scan.</p>';
+</script>
+</body>
+</html>
