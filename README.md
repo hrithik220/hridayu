@@ -121,8 +121,8 @@ Hridayu shortens the time between a scan and a specialist decision. We plan to m
 | Name | Role | GitHub |
 |---|---|---|
 | Samiya Islam Oishee | Team Leader | 
-| Ramisha Hossain | Member | [@username](https://github.com/samanthahere) |
-| Hrithik Dev Burman | Member | [@username](https://github.com/hrithik220) |
+| Ramisha Hossain | Member | [@samanthahere](https://github.com/samanthahere) |
+| Hrithik Dev Burman | Member | [@hrithik220](https://github.com/hrithik220) |
 | Fahim Islam Farhan | Member | 
 
 Team name: **[bracU_dreamsnow]**
@@ -136,13 +136,13 @@ As required by Section 7.2 of the Aethermind 2026 rulebook:
 | Tool | Used for |
 |---|---|
 | Claude (Anthropic) | Drafting and refining the pitch deck, video script and this README; research assistance |
-| [ADD: AI tool, if any, used for the frontend code] | [ADD: what it was used for] |
+| [ADD: AI tool, if any, used for the frontend code] | [CLAUDE CODE] |
 | React, Vercel | Frontend prototype and deployment (open-source / hosting) |
-| [ADD: UI libraries, icon sets, fonts] | [ADD] |
+| [ADD: UI libraries, icon sets, fonts] | [NOT YET] |
 
 Any image or video made fully by AI is labelled as such. Planned tools for the build phase (TensorFlow, Keras, PostgreSQL and others) will be added to this table when they are first used.
 
-*Please keep this table updated on every commit that adds a new tool or API.*
+
 
 ---
 
