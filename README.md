@@ -120,7 +120,7 @@ Hridayu shortens the time between a scan and a specialist decision. We plan to m
 
 | Name | Role | GitHub |
 |---|---|---|
-| Samiya Islam Oishee | Team Leader | 
+| Samiya Islam Oishee | Team Leader | [@samiyaoishee](https://github.com/samiyaoishee). |
 | Ramisha Hossain | Member | [@samanthahere](https://github.com/samanthahere) |
 | Hrithik Dev Burman | Member | [@hrithik220](https://github.com/hrithik220) |
 | Fahim Islam Farhan | Member | 
