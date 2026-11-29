@@ -15,7 +15,7 @@ AI-assisted cardiac screening and specialist referral for every district of Bang
 | | |
 |---|---|
 | Frontend prototype (live) | [PASTE VERCEL LINK] |
-| Lean Canvas / Pitch Deck (PDF) | [PASTE GOOGLE DRIVE LINK] |
+| Lean Canvas / Pitch Deck (PDF) | [https://drive.google.com/file/d/1zJwenGpl7gmeT-xQBJaH1ojJ2jQUf87Y/view?usp=sharing] |
 | 3-minute video pitch | [PASTE YOUTUBE LINK] |
 
 ---
