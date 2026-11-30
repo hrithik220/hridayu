@@ -11,8 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fff7f7;--g1:#fbe4e6;--g2:#f4c6cc;--ink:#1a2340;--mut:#566080;--red:#c8102e;--teal:#0e7c86;--amb:#b86a00;--grn:#1b7f47;--serif:"Fraunces",Georgia,serif;--sans:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;overflow-anchor:none}
 body{font:17px/1.6 var(--sans);color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px),linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px;min-height:100vh}
 h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:700;letter-spacing:-.01em}
 .wrap{max-width:1080px;margin:auto;padding:0 22px}
@@ -30,7 +29,7 @@ nav button[aria-current=true]{color:var(--ink);border-color:var(--red)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .mut{color:var(--mut)}
-.panel{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:24px}
+.panel h3{margin-bottom:12px}.panel{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:24px}
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
 .hero h1{font-size:clamp(38px,6vw,66px);margin-bottom:18px}
@@ -179,7 +178,7 @@ let cur='C',sel=null,bn=false,Q=[
 {id:'q2',name:'Sufia Akter',tri:'amber',res:'Sick',conf:71,st:'Waiting for review'}];
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)}
-function show(v){if(!$('#'+v)||!$('#'+v).classList.contains('view'))return;$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));scrollTo(0,0);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v==='cardio')drawQ();if(v==='report')drawRep()}
+function show(v){if(!$('#'+v)||!$('#'+v).classList.contains('view'))return;$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));scrollTo({top:0,behavior:'instant'});try{if(document.readyState==='complete'&&location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}if(v==='cardio')drawQ();if(v==='report')drawRep()}
 $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));
 
@@ -208,7 +207,7 @@ function drawRep(){const c=C[cur],q=Q.find(x=>x.id===cur);$('#rep').innerHTML=`<
  <div class="bn" lang="bn">${bn?c.bn:c.note}</div><h3 style="font-size:20px">Next steps</h3><ul>${c.next.map(x=>`<li>${x}</li>`).join('')}</ul><h3 style="font-size:20px">Follow-up reminders</h3><ul><li>Follow-up message in 7 days</li><li>Reminder to bring this report to your appointment</li></ul><p class="mut" style="font-size:14px">Hridayu supports screening and triage. It does not replace a doctor’s diagnosis.</p>`}
 $('#lang').onclick=()=>{bn=!bn;$('#lang').textContent=bn?'Show English':'Show Bangla';drawRep()};
 
-show(location.hash.slice(1)||'home');draw();$('#result').innerHTML='<p class="empty">Results appear here after you analyse a scan.</p>';
+show(location.hash.slice(1)||'home');$('#result').innerHTML='<p class="empty">Results appear here after you analyse a scan.</p>';
 </script>
 </body>
 </html>
